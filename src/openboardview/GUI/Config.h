@@ -57,17 +57,6 @@ public:
 	std::string pdfSoftwarePath = "";
 #endif
 
-	template<size_t N>
-	std::array<uint32_t, N> DecodeKey(const char *keytext);
-
-	std::string FZKeyStr = "";
-	std::array<uint32_t, 44> FZKey = {0};
-	void SetFZKey(const char *keytext);
-
-	std::string CAEKeyStr = "";
-	std::array<uint32_t, 44> CAEKey = {0};
-	void SetCAEKey(const char *keytext);
-
 	std::string XZZPCBKeyStr = "";
 	uint64_t XZZPCBKey = 0ul;
 	void SetXZZPCBKey(const std::string &keytext);

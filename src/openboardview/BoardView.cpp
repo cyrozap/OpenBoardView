@@ -24,7 +24,6 @@
 #include "FileFormats/BVRFile.h"
 #include "FileFormats/BVR3File.h"
 #include "FileFormats/CADFile.h"
-#include "FileFormats/CAEFile.h"
 #include "FileFormats/CSTFile.h"
 #include "FileFormats/FZFile.h"
 #include "FileFormats/GenCADFile.h"
@@ -108,14 +107,10 @@ int BoardView::LoadFile(const filesystem::path &filepath) {
 		SetLastFileOpenName(filepath.string());
 		std::vector<char> buffer = file_as_buffer(filepath, m_error_msg);
 		if (!buffer.empty()) {
-			if (check_fileext(filepath, ".fz")) { // Since it is encrypted we cannot use the below logic. Trust the ext.
+			if (check_fileext(filepath, ".fz") || check_fileext(filepath, ".cae")) { // Since it is encrypted we cannot use the below logic. Trust the ext.
 				FZFile *fzfile = new FZFile();
-				fzfile->parse(buffer, config.FZKey);
+				fzfile->parse(buffer);
 				m_file = fzfile;
-			} else if (check_fileext(filepath, ".cae")) { // Since it is encrypted we cannot use the below logic. Trust the ext.
-				CAEFile *caefile = new CAEFile();
-				caefile->parse(buffer, config.CAEKey);
-				m_file = caefile;
 			} else if (check_fileext(filepath, ".bom") || check_fileext(filepath, ".asc"))
 				m_file = new ASCFile(buffer, filepath);
 			else if (GenCADFile::verifyFormat(buffer))

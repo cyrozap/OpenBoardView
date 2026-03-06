@@ -78,7 +78,6 @@ set(SOURCES
 	FileFormats/BVRFile.cpp
 	FileFormats/BVR3File.cpp
 	FileFormats/CADFile.cpp
-	FileFormats/CAEFile.cpp
 	FileFormats/CSTFile.cpp
 	FileFormats/FZFile.cpp
 	FileFormats/GenCADFile.cpp
@@ -185,6 +184,25 @@ elseif(APPLE)
 	set_target_properties(${PROJECT_NAME_LOWER} PROPERTIES MACOSX_BUNDLE_GUI_IDENTIFIER "org.openboardview.openboardview")
 endif()
 
+set(PCBREPAIRFFI_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../../src/pcbrepairffi")
+if(CMAKE_BUILD_TYPE MATCHES "Debug")
+	set(CARGO_ARGS "build")
+	set(PCBREPAIRFFI_TARGET_DIR "${PCBREPAIRFFI_DIR}/target/debug")
+else()
+	set(CARGO_ARGS "build" "--release")
+	set(PCBREPAIRFFI_TARGET_DIR "${PCBREPAIRFFI_DIR}/target/release")
+endif()
+
+set(PCBREPAIRFFI_LIB "${PCBREPAIRFFI_TARGET_DIR}/libpcbrepairffi.a")
+
+add_custom_target(pcbrepairffi_build
+	COMMAND cargo ${CARGO_ARGS}
+	WORKING_DIRECTORY ${PCBREPAIRFFI_DIR}
+	BYPRODUCTS ${PCBREPAIRFFI_LIB}
+	COMMENT "Building pcbrepairffi Rust library"
+)
+add_dependencies(${PROJECT_NAME_LOWER} pcbrepairffi_build)
+
 target_include_directories(${PROJECT_NAME_LOWER} PRIVATE
 	${CMAKE_CURRENT_SOURCE_DIR}
 	${CMAKE_CURRENT_SOURCE_DIR}/..
@@ -196,6 +214,7 @@ target_include_directories(${PROJECT_NAME_LOWER} PRIVATE
 	${OPENGL_INCLUDE_DIR}
 	${ZLIB_INCLUDE_DIRS}
 	${FONTCONFIG_INCLUDE_DIRS}
+	${PCBREPAIRFFI_TARGET_DIR}/include
 )
 
 target_link_libraries(${PROJECT_NAME_LOWER}
@@ -207,6 +226,7 @@ target_link_libraries(${PROJECT_NAME_LOWER}
 	${ZLIB_LIBRARIES}
 	${FILESYSTEM_LIBRARIES}
 	${CMAKE_DL_LIBS}
+	${PCBREPAIRFFI_LIB}
 )
 
 if(NOT APPLE AND NOT MINGW)

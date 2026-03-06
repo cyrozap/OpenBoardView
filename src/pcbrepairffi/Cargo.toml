@@ -1,0 +1,18 @@
+[package]
+name = "pcbrepairffi"
+version = "0.1.0"
+authors = ["cyrozap"]
+license = "GPL-3.0-or-later"
+description = "A basic C API wrapper for the pcbrepair crate."
+edition = "2024"
+publish = false
+
+[lib]
+crate-type = ["staticlib"]
+
+[dependencies]
+pcbrepair = "=0.3.3"
+rust_decimal = { version = "1.40.0", default-features = false, features = ["std"] }
+
+[build-dependencies]
+cbindgen = "0.29.2"
