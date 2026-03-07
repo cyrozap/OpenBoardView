@@ -448,9 +448,9 @@ checksum = "384b8ab6d37215f3c5301a95a4accb5d64aa607f1fcb26a11b5303878451b4fe"
 
 [[package]]
 name = "pcbrepair"
-version = "0.4.0"
+version = "0.4.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "dc13a8ab78af09a22abcc258ddd32bc54fa5af50061d7ed912771092ac731eec"
+checksum = "d7c38e197ed0c7526d16858dae8ee6f659ff6d76b83cbffcb3b7facb5a4afffd"
 dependencies = [
  "csv",
  "flate2",

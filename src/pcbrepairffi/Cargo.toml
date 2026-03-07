@@ -11,7 +11,7 @@ publish = false
 crate-type = ["staticlib"]
 
 [dependencies]
-pcbrepair = "=0.4.0"
+pcbrepair = "=0.4.1"
 rust_decimal = { version = "1.40.0", default-features = false, features = ["std"] }
 
 [build-dependencies]
